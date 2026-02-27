@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Gallery - Zyre Sison</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn-active {
+            background-color: var(--color-mint-green);
+            color: black;
+            border: 2px solid var(--color-mint-green);
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-fixed">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">ZYRE SISON</span>
+                <span class="logo-accent">PROJECT PAGE</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#gallery" class="active">Gallery</a></li>
+                
+                <li class="dropdown-item">
+                    <a href="#media" class="dropdown-trigger">Media ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="beats.html">Beats</a></li>
+                        <li><a href="films.html">Films</a></li>
+                        <li><a href="tvshows.html">TV Shows</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="places.html">Dream Places</a></li>
+                <li><a href="bucket.html">Bucket List</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Travel</h1>
+            <p class="page-subtitle">A collection of outside activity away from screen</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            
+            <div class="category-nav">
+                <a href="gallery-family.html" class="btn btn-secondary">Family</a>
+                <a href="gallery-food.html" class="btn btn-secondary">Food</a>
+                <a href="gallery-travel.html" class="btn btn-secondary btn-active">Travel</a>
+                <a href="index.html#gallery" class="btn btn-secondary">Back to Gallery</a>
+            </div>
+
+            <div class="gallery-grid">
+                
+                <a href="GALLERY/TRAVEL/travel_photo1.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo1.jpg" alt=" "> 
+                        <div class="image-caption">ATV With Cousins</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo2.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo2.jpg" alt=" ">
+                        <div class="image-caption">Subic Coffee</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo3.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo3.jpg" alt=" ">
+                        <div class="image-caption">Zambales Seaside</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo4.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo4.jpg" alt=" ">
+                        <div class="image-caption">ATV With Cousins</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo5.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo5.jpg" alt=" "> 
+                        <div class="image-caption">ATV With Cousins</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo6.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo6.jpg" alt=" ">
+                        <div class="image-caption">Zambales Beach</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo7.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo7.jpg" alt=" ">
+                        <div class="image-caption">Subic Coffee</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo8.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo8.jpg" alt=" ">
+                        <div class="image-caption">Relaxing on a Hammock</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo9.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo9.jpg" alt=" "> 
+                        <div class="image-caption">Me And My Brother</div>
+                    </div>
+                </a>
+
+                <a href="GALLERY/TRAVEL/travel_photo10.jpg" class="gallery-card lightbox-trigger">
+                    <div class="card-image">
+                        <img src="GALLERY/TRAVEL/travel_photo10.jpg" alt=" ">
+                        <div class="image-caption">Birthday Camping</div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="imageLightbox" class="lightbox-modal">
+        <a class="lb-btn close-btn" onclick="closeLightbox()">&times;</a>
+        
+        <a class="lb-btn prev-btn" onclick="changeImage(-1)">&#10094;</a>
+
+        <img class="lightbox-content" id="imgDisplay">
+
+        <a class="lb-btn next-btn" onclick="changeImage(1)">&#10095;</a>
+    </div>
+
+    <script>
+        let imageList = [];
+        let currentIndex = 0;
+
+        const triggers = document.querySelectorAll('.lightbox-trigger');
+
+        
+        triggers.forEach((trigger, index) => {
+            imageList.push(trigger.getAttribute('href'));
+
+            trigger.addEventListener('click', function(e) {
+                e.preventDefault();
+                openLightbox(index);
+            });
+        });
+
+        const modal = document.getElementById('imageLightbox');
+        const modalImg = document.getElementById('imgDisplay');
+
+        function openLightbox(index) {
+            currentIndex = index;
+            modal.style.display = "flex";
+            modalImg.src = imageList[currentIndex];
+        }
+
+        function closeLightbox() {
+            modal.style.display = "none";
+        }
+
+        function changeImage(direction) {
+            currentIndex += direction;
+
+            
+            if (currentIndex >= imageList.length) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = imageList.length - 1;
+            }
+
+            modalImg.src = imageList[currentIndex];
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeLightbox();
+            }
+        });
+    </script>
+
+    <a href="#top" class="back-to-top">↑ Top</a>
+
+
+</body>
+
+</html>

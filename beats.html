@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Beats - Zyre Sison</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+    <style>
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .genre-section {
+            scroll-margin-top: 160px;
+            margin-bottom: 60px;
+        }
+
+        .genre-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--color-off-white);
+            border-left: 5px solid var(--color-mint-green, var(--color-neon-teal));
+            padding-left: 15px;
+        }
+
+        .beats-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .beat-card {
+            display: flex;
+            flex-direction: row;
+            background: var(--color-medium-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid var(--color-mint-green);
+            align-items: stretch;
+        }
+
+        .beat-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--color-mint-green, --color-electric-cyan);
+        }
+
+        .beat-image-container {
+            flex-shrink: 0;
+            width: 200px;
+            position: relative;
+        }
+
+        .beat-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .beat-info {
+            padding: 20px 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .song-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0 0 5px 0;
+            color: var(--color-mint-green);
+        }
+
+        .artist-name {
+            font-size: 1.1rem;
+            color: var(--color-electric-cyan, var(--color-neon-teal));
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .song-desc {
+            font-size: 0.95rem;
+            color: var(--color-neon-teal);
+            line-height: 1.5;
+            margin: 0 0 20px 0;
+        }
+
+        .player-wrapper {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: auto;
+        }
+
+        .progress-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+
+        .seek-slider {
+            flex-grow: 1;
+            height: 5px;
+            border-radius: 5px;
+            background: #444;
+            outline: none;
+            accent-color: var(--color-mint-green, var(--color-neon-teal));
+            cursor: pointer;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: var(--color-off-white, #fff);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ctrl-btn:hover {
+            color: var(--color-mint-green, var(--color-neon-teal));
+        }
+
+        .play-pause-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid var(--color-mint-green, var(--color-neon-teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .play-pause-btn:hover {
+            background: var(--color-mint-green, var(--color-neon-teal));
+            color: #000;
+        }
+
+        .volume-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-slider {
+            width: 60px;
+            height: 4px;
+            accent-color: var(--color-electric-cyan, var(--color-neon-teal));
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-fixed">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">ZYRE SISON</span>
+                <span class="logo-accent">MEDIA PAGE</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                
+                <li class="dropdown-item">
+                    <a href="#media" class="dropdown-trigger active">Media ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="beats.html">Beats</a></li>
+                        <li><a href="films.html">Films</a></li>
+                        <li><a href="tvshows.html">TV Shows</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="places.html">Dream Places</a></li>
+                <li><a href="bucket.html">Bucket List</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">My Beats</h1>
+            <p class="page-subtitle">A carefully picked collection of artists and songs that define my vibe.</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            
+            <div class="category-nav">
+                <a href="#opm" class="btn btn-secondary">OPM</a>
+                <a href="#jpop" class="btn btn-secondary">J-Pop</a>
+                <a href="#edm" class="btn btn-secondary">EDM</a>
+                <a href="index.html#media" class="btn btn-secondary">Return to Media Hub</a>
+            </div>
+
+            <div id="opm" class="genre-section">
+                <h2 class="genre-title">OPM</h2>
+                <div class="beats-list">
+
+                    <div class="beat-card">
+                        <div class="beat-image-container">
+                            <img src="BEATS/tahanan.jpg" alt="Tahanan" class="beat-image">
+                        </div>
+                        <div class="beat-info">
+                            <div>
+                                <h3 class="song-title">Tahanan</h3>
+                                <p class="artist-name">El Manu</p>
+                                <p class="song-desc">
+                                    The song 'Tahanan' by El Manu talks about a love that is steadfast and unwavering, symbolized by the concept of 'home' where one finds comfort and security.
+                                </p>
+                            </div>
+                            <div class="player-wrapper">
+                                <audio src="BEATS/tahanan.mp3" class="audio-source"></audio>
+                                <div class="progress-area">
+                                    <span class="current-time">0:00</span>
+                                    <input type="range" min="0" max="100" value="0" class="seek-slider">
+                                    <span class="duration-time">0:00</span>
+                                </div>
+                                <div class="controls-row">
+                                    <div class="main-controls">
+                                        <button class="ctrl-btn skip-btn" data-skip="-5">↺</button>
+                                        <button class="ctrl-btn play-pause-btn">▶</button>
+                                        <button class="ctrl-btn skip-btn" data-skip="5">↻</button>
+                                    </div>
+                                    <div class="volume-area">
+                                        <button class="ctrl-btn mute-btn">🔊</button>
+                                        <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="beat-card">
+                        <div class="beat-image-container">
+                            <img src="BEATS/bulong.png" alt="Bulong" class="beat-image">
+                        </div>
+                        <div class="beat-info">
+                            <div>
+                                <h3 class="song-title">Bulong</h3>
+                                <p class="artist-name">December Avenue</p>
+                                <p class="song-desc">
+                                    Bulong expresses how someone would get shy and nervous around someone special. The rock ballad describes the guy’s mind being constantly filled with romantic and heartwarming thoughts, and he doesn’t have the courage to express them.
+                                </p>
+                            </div>
+                            <div class="player-wrapper">
+                                <audio src="BEATS/bulong.mp3" class="audio-source"></audio>
+                                <div class="progress-area">
+                                    <span class="current-time">0:00</span>
+                                    <input type="range" min="0" max="100" value="0" class="seek-slider">
+                                    <span class="duration-time">0:00</span>
+                                </div>
+                                <div class="controls-row">
+                                    <div class="main-controls">
+                                        <button class="ctrl-btn skip-btn" data-skip="-5">↺</button>
+                                        <button class="ctrl-btn play-pause-btn">▶</button>
+                                        <button class="ctrl-btn skip-btn" data-skip="5">↻</button>
+                                    </div>
+                                    <div class="volume-area">
+                                        <button class="ctrl-btn mute-btn">🔊</button>
+                                        <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="jpop" class="genre-section">
+                <h2 class="genre-title">J-Pop</h2>
+                <div class="beats-list">
+
+                    <div class="beat-card">
+                        <div class="beat-image-container">
+                            <img src="BEATS/rolling_girl.jpg" alt="Rolling Girl" class="beat-image">
+                        </div>
+                        <div class="beat-info">
+                            <div>
+                                <h3 class="song-title">Rolling Girl ft. Hatsune Miku</h3>
+                                <p class="artist-name">wowaka</p>
+                                <p class="song-desc">
+                                    The song depicts a girl caught in a cycle of failure and mental struggle, yet continuing to "roll" forward despite the pain. It is widely considered a masterpiece of the genre, celebrated for its emotional intensity and poignant lyrics about perseverance and depression.
+                                </p>
+                            </div>
+                            <div class="player-wrapper">
+                                <audio src="BEATS/rolling_girl.mp3" class="audio-source"></audio>
+                                <div class="progress-area">
+                                    <span class="current-time">0:00</span>
+                                    <input type="range" min="0" max="100" value="0" class="seek-slider">
+                                    <span class="duration-time">0:00</span>
+                                </div>
+                                <div class="controls-row">
+                                    <div class="main-controls">
+                                        <button class="ctrl-btn skip-btn" data-skip="-5">↺</button>
+                                        <button class="ctrl-btn play-pause-btn">▶</button>
+                                        <button class="ctrl-btn skip-btn" data-skip="5">↻</button>
+                                    </div>
+                                    <div class="volume-area">
+                                        <button class="ctrl-btn mute-btn">🔊</button>
+                                        <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="beat-card">
+                        <div class="beat-image-container">
+                            <img src="BEATS/ghost_rule.png" alt="Ghost Rule" class="beat-image">
+                        </div>
+                        <div class="beat-info">
+                            <div>
+                                <h3 class="song-title">Ghost Rule ft. Hatsune Miku</h3>
+                                <p class="artist-name">DECO*27</p>
+                                <p class="song-desc">
+                                    the song explores themes of deception, self-loathing, and the struggle to distinguish between a "ghost" facade and one's true self.
+                                </p>
+                            </div>
+                            <div class="player-wrapper">
+                                <audio src="BEATS/ghost_rule.mp3" class="audio-source"></audio>
+                                <div class="progress-area">
+                                    <span class="current-time">0:00</span>
+                                    <input type="range" min="0" max="100" value="0" class="seek-slider">
+                                    <span class="duration-time">0:00</span>
+                                </div>
+                                <div class="controls-row">
+                                    <div class="main-controls">
+                                        <button class="ctrl-btn skip-btn" data-skip="-5">↺</button>
+                                        <button class="ctrl-btn play-pause-btn">▶</button>
+                                        <button class="ctrl-btn skip-btn" data-skip="5">↻</button>
+                                    </div>
+                                    <div class="volume-area">
+                                        <button class="ctrl-btn mute-btn">🔊</button>
+                                        <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="edm" class="genre-section">
+                <h2 class="genre-title">EDM</h2>
+                <div class="beats-list">
+
+                    <div class="beat-card">
+                        <div class="beat-image-container">
+                            <img src="BEATS/clarity.png" alt="Clarity" class="beat-image">
+                        </div>
+                        <div class="beat-info">
+                            <div>
+                                <h3 class="song-title">Clarity (feat. Foxes)</h3>
+                                <p class="artist-name">Zedd</p>
+                                <p class="song-desc">
+                                    “Clarity” is about lovers knowing their relationship is doomed to fail from the start, but embarking on it anyway.
+                                </p>
+                            </div>
+                            <div class="player-wrapper">
+                                <audio src="BEATS/clarity.mp3" class="audio-source"></audio>
+                                <div class="progress-area">
+                                    <span class="current-time">0:00</span>
+                                    <input type="range" min="0" max="100" value="0" class="seek-slider">
+                                    <span class="duration-time">0:00</span>
+                                </div>
+                                <div class="controls-row">
+                                    <div class="main-controls">
+                                        <button class="ctrl-btn skip-btn" data-skip="-5">↺</button>
+                                        <button class="ctrl-btn play-pause-btn">▶</button>
+                                        <button class="ctrl-btn skip-btn" data-skip="5">↻</button>
+                                    </div>
+                                    <div class="volume-area">
+                                        <button class="ctrl-btn mute-btn">🔊</button>
+                                        <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="beat-card">
+                        <div class="beat-image-container">
+                            <img src="BEATS/roses.png" alt="Roses" class="beat-image">
+                        </div>
+                        <div class="beat-info">
+                            <div>
+                                <h3 class="song-title">Roses ft. ROZES</h3>
+                                <p class="artist-name">The Chainsmokers</p>
+                                <p class="song-desc">
+                                    The song explores the feeling of getting lost in a moment with someone special, focusing on the intensity of connection and the desire to freeze time.
+                                </p>
+                            </div>
+                            <div class="player-wrapper">
+                                <audio src="BEATS/roses.mp3" class="audio-source"></audio>
+                                <div class="progress-area">
+                                    <span class="current-time">0:00</span>
+                                    <input type="range" min="0" max="100" value="0" class="seek-slider">
+                                    <span class="duration-time">0:00</span>
+                                </div>
+                                <div class="controls-row">
+                                    <div class="main-controls">
+                                        <button class="ctrl-btn skip-btn" data-skip="-5">↺</button>
+                                        <button class="ctrl-btn play-pause-btn">▶</button>
+                                        <button class="ctrl-btn skip-btn" data-skip="5">↻</button>
+                                    </div>
+                                    <div class="volume-area">
+                                        <button class="ctrl-btn mute-btn">🔊</button>
+                                        <input type="range" min="0" max="1" step="0.1" value="1" class="volume-slider">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <a href="#top" class="back-to-top">↑ Top</a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const players = document.querySelectorAll('.player-wrapper');
+
+            players.forEach(player => {
+                const audio = player.querySelector('.audio-source');
+                const playPauseBtn = player.querySelector('.play-pause-btn');
+                const seekSlider = player.querySelector('.seek-slider');
+                const currentTimeEl = player.querySelector('.current-time');
+                const durationEl = player.querySelector('.duration-time');
+                const volumeSlider = player.querySelector('.volume-slider');
+                const muteBtn = player.querySelector('.mute-btn');
+                const skipBtns = player.querySelectorAll('.skip-btn');
+
+                let isPlaying = false;
+                let raf = null;
+
+                const formatTime = (secs) => {
+                    const minutes = Math.floor(secs / 60);
+                    const seconds = Math.floor(secs % 60);
+                    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                }
+
+                const togglePlay = () => {
+                    if (audio.paused) {
+                        document.querySelectorAll('audio').forEach((el) => {
+                            if (el !== audio) {
+                                el.pause();
+                                el.closest('.player-wrapper').querySelector('.play-pause-btn').textContent = '▶';
+                            }
+                        });
+
+                        audio.play();
+                        isPlaying = true;
+                        playPauseBtn.textContent = '⏸';
+                        requestAnimationFrame(whilePlaying);
+                    } else {
+                        audio.pause();
+                        isPlaying = false;
+                        playPauseBtn.textContent = '▶';
+                        cancelAnimationFrame(raf);
+                    }
+                }
+
+                const whilePlaying = () => {
+                    seekSlider.value = Math.floor(audio.currentTime);
+                    currentTimeEl.textContent = formatTime(seekSlider.value);
+                    if(!audio.paused) {
+                        raf = requestAnimationFrame(whilePlaying);
+                    }
+                }
+
+                audio.addEventListener('loadedmetadata', () => {
+                    seekSlider.max = Math.floor(audio.duration);
+                    durationEl.textContent = formatTime(audio.duration);
+                });
+
+                if (audio.readyState > 0) {
+                    seekSlider.max = Math.floor(audio.duration);
+                    durationEl.textContent = formatTime(audio.duration);
+                }
+
+                seekSlider.addEventListener('input', () => {
+                    currentTimeEl.textContent = formatTime(seekSlider.value);
+                    audio.currentTime = seekSlider.value;
+                });
+
+                playPauseBtn.addEventListener('click', togglePlay);
+
+                volumeSlider.addEventListener('input', (e) => {
+                    audio.volume = e.target.value;
+                    audio.muted = false;
+                    muteBtn.textContent = '🔊';
+                });
+
+                muteBtn.addEventListener('click', () => {
+                    audio.muted = !audio.muted;
+                    muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+                });
+
+                skipBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const skipAmount = parseFloat(btn.dataset.skip);
+                        audio.currentTime += skipAmount;
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

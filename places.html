@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Places - Zyre Sison</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <nav class="navbar-fixed">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">ZYRE SISON</span>
+                <span class="logo-accent">DREAM PLACES</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                
+                <li class="dropdown-item">
+                    <a href="#media" class="dropdown-trigger">Media ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="beats.html">Beats</a></li>
+                        <li><a href="films.html">Films</a></li>
+                        <li><a href="tvshows.html">TV Shows</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="places.html" class="active">Dream Places</a></li>
+                <li><a href="bucket.html">Bucket List</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Dream Places to Visit</h1>
+            <p class="page-subtitle">Click on the destinations in the collage below to explore.</p>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="map-container">
+            
+            <p class="instruction-text">
+                I have curated a collage of the top 5 places I want to visit someday. 
+                Interact with the image map below to learn more about each location.
+            </p>
+
+            <div class="collage-wrapper">
+                <img src="GALLERY/DREAM PLACES.jpg" alt="Dream Destinations Collage" usemap="#dreammap" class="collage-image" width="800" height="450">
+
+                <map name="dreammap">
+                    <area shape="poly" coords="175,45, 101,88, 101,176, 175,219, 250,176, 250,88" href="#japan" alt="Japan" title="Japan">
+                    <area shape="poly" coords="400,45, 325,88, 325,176, 400,219, 474,176, 474,88" href="#switzerland" alt="Switzerland" title="Switzerland">
+                    <area shape="poly" coords="624,45, 550,88, 550,176, 624,219, 699,176, 699,88" href="#italy" alt="Italy" title="Italy">
+                    <area shape="circle" coords="176,340,77" href="#skorea" alt="South Korea" title="South Korea">
+                    <area shape="rect" coords="326,265,473,412" href="#greece" alt="Greece" title="Greece">
+                </map>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            
+            <div class="category-nav">
+                <a href="index.html#places" class="btn btn-secondary">Return to Places</a>
+            </div>
+
+            <div id="japan" class="country-section">
+                <h2 class="country-title">Japan</h2>
+                <div class="places-list">
+                    <div class="place-card">
+                        <div class="place-info">
+                            <h3 class="place-title">Kyoto</h3>
+                            
+                            <div class="place-meta">
+                                <p><span class="meta-label">Highlight:</span> Iconic temple, shrines, and cherry blossom viewing.</p>
+                            </div>
+
+                            <p class="place-desc">
+                                Kyoto has a lot of things to offer so I chose this as my top 1 dream places to visit. It has a lot of culture, foods, and scenery that just takes my attention.
+                            </p>
+
+                            <div class="image-wrapper">
+                                <img src="GALLERY/PLACES/japan.jpg" alt="Kyoto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="switzerland" class="country-section">
+                <h2 class="country-title">Switzerland</h2>
+                <div class="places-list">
+                    <div class="place-card">
+                        <div class="place-info">
+                            <h3 class="place-title">Swiss Alps</h3>
+                            
+                            <div class="place-meta">
+                                <p><span class="meta-label">Highlight:</span> Majestic and scenic mountains</p>
+                            </div>
+
+                            <p class="place-desc">
+                                One of the places that I want to go because of the mountains and refreshing scenery it gives. The freedom and coziness vibes it gives is what gives me the reason to put this on my dream places to visit.
+                            </p>
+
+                            <div class="image-wrapper">
+                                <img src="GALLERY/PLACES/switzerland.jpg" alt="Swiss Alps">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="italy" class="country-section">
+                <h2 class="country-title">Italy</h2>
+                <div class="places-list">
+                    <div class="place-card">
+                        <div class="place-info">
+                            <h3 class="place-title">Rome</h3>
+                            
+                            <div class="place-meta">
+                                <p><span class="meta-label">Highlight:</span> Ancient Roman architecture and history.</p>
+                            </div>
+
+                            <p class="place-desc">
+                                The largest ancient amphitheater ever built, located in the historic center of Rome. It is a striking testament to the architectural and engineering achievements of the Roman Empire.
+                            </p>
+
+                            <div class="image-wrapper">
+                                <img src="GALLERY/PLACES/italy.jpg" alt="Rome">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skorea" class="country-section">
+                <h2 class="country-title">South Korea</h2>
+                <div class="places-list">
+                    <div class="place-card">
+                        <div class="place-info">
+                            <h3 class="place-title">Seoul</h3>
+                            
+                            <div class="place-meta">
+                                <p><span class="meta-label">Highlight:</span> The city lights and architecture</p>
+                            </div>
+
+                            <p class="place-desc">
+                                It has the same reason as Japan. It also has a lot of things to offer. It has a lot of culture, foods, and scenery that just takes my attention.
+                            </p>
+
+                            <div class="image-wrapper">
+                                <img src="GALLERY/PLACES/skorea.jpg" alt="Seoul">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="greece" class="country-section">
+                <h2 class="country-title">Greece</h2>
+                <div class="places-list">
+                    <div class="place-card">
+                        <div class="place-info">
+                            <h3 class="place-title">Santorini</h3>
+                            
+                            <div class="place-meta">
+                                <p><span class="meta-label">Highlight:</span> Whitewashed houses, blue domes, and dramatic sunsets.</p>
+                            </div>
+
+                            <p class="place-desc">
+                                A beautiful island renowned for its stunning cliffside villages overlooking the caldera. The spectacular sunsets here make it one of the most romantic destinations for me.
+                            </p>
+
+                            <div class="image-wrapper">
+                                <img src="GALLERY/PLACES/greece.jpg" alt="Santorini coast in Greece">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<a href="#top" class="back-to-top">↑ Top</a>
+
+</body>
+</html>
